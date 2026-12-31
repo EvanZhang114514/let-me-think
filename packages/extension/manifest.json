@@ -1,0 +1,110 @@
+{
+  "manifest_version": 3,
+  "name": "Let Me Think",
+  "version": "0.1.0",
+  "description": "Keep your reasoning sharp: gentle Socratic friction for AI study chats and web AI agents.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47831/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Let Me Think",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://grok.com/*",
+        "https://*.grok.com/*",
+        "https://x.com/i/grok*",
+        "https://perplexity.ai/*",
+        "https://*.perplexity.ai/*",
+        "https://poe.com/*",
+        "https://*.poe.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://meta.ai/*",
+        "https://*.meta.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://notebooklm.google.com/*",
+        "https://huggingface.co/chat*",
+        "https://openrouter.ai/chat*",
+        "https://chat.deepseek.com/*",
+        "https://tongyi.aliyun.com/*",
+        "https://tongyi.com/*",
+        "https://*.tongyi.com/*",
+        "https://qianwen.com/*",
+        "https://*.qianwen.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://kimi.com/*",
+        "https://*.kimi.com/*",
+        "https://doubao.com/*",
+        "https://*.doubao.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chatglm.cn/*",
+        "https://*.chatglm.cn/*",
+        "https://yiyan.baidu.com/*",
+        "https://metaso.cn/*",
+        "https://*.metaso.cn/*",
+        "https://coze.cn/*",
+        "https://*.coze.cn/*",
+        "https://coze.com/*",
+        "https://*.coze.com/*",
+        "https://hailuoai.com/*",
+        "https://*.hailuoai.com/*",
+        "https://manus.im/*",
+        "https://*.manus.im/*",
+        "https://v0.dev/*",
+        "https://v0.app/*",
+        "https://bolt.new/*",
+        "https://lovable.dev/*",
+        "https://replit.com/*",
+        "https://app.devin.ai/*",
+        "https://cursor.com/agents*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "dist/core-global.js",
+        "adapters/dom-helpers.js",
+        "adapters/gemini.js",
+        "adapters/chatgpt.js",
+        "adapters/claude.js",
+        "adapters/deepseek.js",
+        "adapters/qianwen.js",
+        "adapters/kimi.js",
+        "adapters/generic.js",
+        "adapters/index.js",
+        "decision-global.js",
+        "ui/modals.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

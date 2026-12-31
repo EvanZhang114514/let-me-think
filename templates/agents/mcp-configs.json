@@ -1,0 +1,52 @@
+{
+  "claudeDesktop": {
+    "mcpServers": {
+      "let-me-think": {
+        "command": "node",
+        "args": [
+          "{{MCP_SERVER_PATH}}"
+        ]
+      }
+    }
+  },
+  "claudeCode": {
+    "mcpServers": {
+      "let-me-think": {
+        "command": "node",
+        "args": [
+          "{{MCP_SERVER_PATH}}"
+        ]
+      }
+    }
+  },
+  "cursor": {
+    "mcpServers": {
+      "let-me-think": {
+        "command": "node",
+        "args": [
+          "{{MCP_SERVER_PATH}}"
+        ]
+      }
+    }
+  },
+  "windsurf": {
+    "mcpServers": {
+      "let-me-think": {
+        "command": "node",
+        "args": [
+          "{{MCP_SERVER_PATH}}"
+        ]
+      }
+    }
+  },
+  "clineAndRooCode": {
+    "mcpServers": {
+      "let-me-think": {
+        "command": "node",
+        "args": [
+          "{{MCP_SERVER_PATH}}"
+        ]
+      }
+    }
+  }
+}

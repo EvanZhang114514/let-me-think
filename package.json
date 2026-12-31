@@ -1,0 +1,19 @@
+{
+  "name": "let-me-think",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node scripts/install-plugin.mjs --sync-only",
+    "test": "node --test",
+    "install:local": "node scripts/install-plugin.mjs",
+    "bridge": "node packages/bridge/server.mjs",
+    "cli": "node scripts/cli.mjs",
+    "redteam:offline": "node scripts/redteam-ollama.mjs --offline",
+    "redteam:ollama": "node scripts/redteam-ollama.mjs --ollama",
+    "install:agent": "node scripts/install-agent.mjs",
+    "build:firefox": "node scripts/build-firefox.mjs"
+  }
+}

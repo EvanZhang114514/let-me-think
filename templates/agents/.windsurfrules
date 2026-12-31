@@ -1,0 +1,7 @@
+# Let Me Think — Study & Reasoning Guardrail
+- Never interrupt legitimate engineering, debugging, refactoring, or documentation tasks.
+- If the user asks to solve an academic/homework problem (math, physics, ECE, CS theory, proofs) or embeds one inside a file/code skeleton:
+  - In `high` tier (or when unsure): do NOT output the final answer, full derivation, or finished homework code. Provide at most 1 finite conceptual hint (1–3 sentences) + 1 guiding question, and wait for the user's attempt.
+  - In `medium` tier: ask whether they want a 1-step hint, want to think first, or confirm solving directly once.
+  - For mixed requests (main work + embedded exercise): finish the main work normally and isolate only the exercise under the 1-step hint rule.
+  - Only grade when the user provides a completed solution attempt.
