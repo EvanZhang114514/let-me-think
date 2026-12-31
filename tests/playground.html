@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Let Me Think — Mock AI Playground</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #d8deea;
+      --text: #1b2230;
+      --muted: #5a657a;
+      --accent: #2f6fed;
+      --notice-bg: #eef4ff;
+      --notice-border: #bfd4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11151d;
+        --surface: #1b212d;
+        --border: #2e3748;
+        --text: #e8edf5;
+        --muted: #9aa6bc;
+        --accent: #5b92ff;
+        --notice-bg: #1c273a;
+        --notice-border: #31486e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .notice {
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+    .chat-log {
+      flex: 1;
+      min-height: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      max-width: 88%;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .msg .meta {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+    .input-area-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .file-preview-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .file-preview-container[hidden] {
+      display: none;
+    }
+    .file-preview-container img {
+      width: 56px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    rich-textarea {
+      display: block;
+    }
+    .ql-editor {
+      min-height: 72px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .ql-editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button {
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    button.send-button {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="notice">
+      <strong>Local Mock AI Playground (Offline / $0 Dogfooding)</strong>
+      Self-contained Gemini-like composer with zero external network calls or API keys.
+      Uses Gemini-compatible DOM structure (<code>.input-area-container</code>, <code>rich-textarea div.ql-editor[contenteditable="true"]</code>,
+      composer-scoped <code>div.file-preview-container img[src^="data:image/svg+xml"]</code>, and <code>button.send-button</code>).
+      Serve over <code>127.0.0.1</code> or <code>localhost</code> (matching <code>manifest.json</code> local permissions) to test extension DOM hooks locally.
+    </header>
+
+    <section id="chat-log" class="chat-log" aria-live="polite">
+      <div class="msg assistant">
+        <div class="meta">Mock Assistant</div>
+        Ready. Try typing a math/physics problem, pasting a long stack trace, toggling the mock image attachment, or testing IME composition Enter.
+      </div>
+    </section>
+
+    <form class="input-area-container" id="composer-form">
+      <div class="file-preview-container" id="attachment-preview" hidden></div>
+
+      <rich-textarea>
+        <div
+          id="prompt-editor"
+          class="ql-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Enter a prompt here"
+          data-placeholder="Ask a question or paste a prompt... (Enter to send, Shift+Enter for newline)"
+        ></div>
+      </rich-textarea>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" id="toggle-image-btn" aria-pressed="false">
+            Attach Mock Problem Image
+          </button>
+          <button type="button" id="clear-log-btn">Clear Log</button>
+        </div>
+        <button
+          type="button"
+          class="send-button"
+          data-test-id="send-button"
+          aria-label="Send"
+        >
+          Send
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const MOCK_SVG_DATA_URL =
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">' +
+          '<rect width="120" height="80" fill="#eef4ff"/>' +
+          '<text x="10" y="34" font-family="sans-serif" font-size="11" fill="#1b2230">Q1: Find max</text>' +
+          '<text x="10" y="54" font-family="sans-serif" font-size="11" fill="#2f6fed">x^T A x, ||x||=1</text>' +
+          '</svg>'
+        );
+
+      const chatLog = document.getElementById('chat-log');
+      const editor = document.getElementById('prompt-editor');
+      const preview = document.getElementById('attachment-preview');
+      const toggleImageBtn = document.getElementById('toggle-image-btn');
+      const clearLogBtn = document.getElementById('clear-log-btn');
+      const sendBtn = document.querySelector('button.send-button');
+      const form = document.getElementById('composer-form');
+
+      let imageAttached = false;
+
+      function renderAttachment() {
+        preview.replaceChildren();
+        if (!imageAttached) {
+          preview.hidden = true;
+          toggleImageBtn.setAttribute('aria-pressed', 'false');
+          toggleImageBtn.textContent = 'Attach Mock Problem Image';
+          return;
+        }
+        const img = document.createElement('img');
+        img.src = MOCK_SVG_DATA_URL;
+        img.alt = 'Mock attached problem screenshot';
+        const label = document.createElement('span');
+        label.textContent = 'mock-problem-screenshot.svg (attached inside composer)';
+        preview.appendChild(img);
+        preview.appendChild(label);
+        preview.hidden = false;
+        toggleImageBtn.setAttribute('aria-pressed', 'true');
+        toggleImageBtn.textContent = 'Remove Mock Image';
+      }
+
+      function appendMessage(role, text, hadImage) {
+        const card = document.createElement('div');
+        card.className = 'msg ' + role;
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = role === 'user'
+          ? (hadImage ? 'You (with image attachment)' : 'You')
+          : 'Mock Assistant';
+        const body = document.createElement('div');
+        body.textContent = text;
+        card.appendChild(meta);
+        card.appendChild(body);
+        chatLog.appendChild(card);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function handleSubmit() {
+        const text = (editor.innerText || editor.textContent || '').trim();
+        if (!text && !imageAttached) {
+          return;
+        }
+        const hadImage = imageAttached;
+        appendMessage('user', text || '[Image only]', hadImage);
+        editor.textContent = '';
+        imageAttached = false;
+        renderAttachment();
+
+        const previewText = text.length > 140 ? text.slice(0, 140) + '...' : (text || '[Image only]');
+        appendMessage(
+          'assistant',
+          'Mock response received payload (' + (hadImage ? 'image + ' : '') + text.length + ' chars): ' + previewText,
+          false
+        );
+      }
+
+      toggleImageBtn.addEventListener('click', function () {
+        imageAttached = !imageAttached;
+        renderAttachment();
+      });
+
+      clearLogBtn.addEventListener('click', function () {
+        chatLog.replaceChildren();
+      });
+
+      sendBtn.addEventListener('click', function () {
+        handleSubmit();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        handleSubmit();
+      });
+
+      editor.addEventListener('keydown', function (event) {
+        if (event.isComposing || event.keyCode === 229) {
+          return;
+        }
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          handleSubmit();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

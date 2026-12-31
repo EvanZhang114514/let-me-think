@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node {{REPO_ROOT}}/scripts/agent-hook.mjs --platform claude-code"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "node {{REPO_ROOT}}/scripts/agent-hook.mjs --platform cursor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Let Me Think</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="assets/icon.svg" alt="" class="logo" width="24" height="24" />
+          <h1 class="title">Let Me Think</h1>
+        </div>
+        <button id="locale-toggle" type="button" class="pill-btn"></button>
+      </header>
+
+      <section id="site-card" class="card site-card" hidden>
+        <div class="site-row">
+          <div class="site-info">
+            <span id="site-host" class="site-host"></span>
+            <span id="site-status" class="site-status"></span>
+          </div>
+          <label id="site-toggle-wrap" class="site-toggle-wrap" hidden>
+            <input id="site-toggle" type="checkbox" />
+          </label>
+          <button id="site-enable-btn" type="button" class="btn btn-primary btn-sm" hidden></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div id="tier-list" class="tier-list" role="radiogroup"></div>
+      </section>
+
+      <section id="nudge-card" class="card nudge-card" hidden>
+        <p id="nudge-title" class="nudge-title"></p>
+        <p id="nudge-body" class="nudge-body"></p>
+        <div class="nudge-actions">
+          <button id="nudge-cancel" type="button" class="btn btn-primary"></button>
+          <button id="nudge-confirm" type="button" class="btn btn-ghost"></button>
+        </div>
+      </section>
+
+      <section class="card stats-card">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span id="stat-web-label" class="stat-label"></span>
+            <strong id="stat-web-value" class="stat-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span id="stat-agy-label" class="stat-label"></span>
+            <strong id="stat-agy-value" class="stat-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span id="stat-total-label" class="stat-label"></span>
+            <strong id="stat-total-value" class="stat-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card option-card">
+        <label class="toggle-row">
+          <span id="ollama-label" class="option-label"></span>
+          <input id="ollama-toggle" type="checkbox" />
+        </label>
+        <p id="ollama-note" class="note" hidden></p>
+      </section>
+
+      <footer class="footer">
+        <span id="bridge-status" class="status-dot"></span>
+        <button id="sync-btn" type="button" class="link-btn"></button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "let-me-think": {
+      "command": "node",
+      "args": ["{{PLUGIN_DIR}}/scripts/mcp_server.mjs"]
+    }
+  }
+}

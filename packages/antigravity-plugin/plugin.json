@@ -1,0 +1,11 @@
+{
+  "name": "let-me-think",
+  "displayName": "Let Me Think",
+  "version": "0.1.0",
+  "description": "Local-first study guardrail with 4 tiers (off/low/medium/high), single-step Socratic hints, mixed-task isolation, and gentle anti-impulse nudges.",
+  "suggestedPrompts": [
+    "Check my Let Me Think status and today's stats",
+    "Switch Let Me Think to high mode for focused study",
+    "Request a single-use emergency pass for this conversation"
+  ]
+}

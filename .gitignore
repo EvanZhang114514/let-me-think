@@ -1,0 +1,4 @@
+node_modules/
+docs/redteam-report.md
+.DS_Store
+*.log
